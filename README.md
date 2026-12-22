@@ -33,6 +33,17 @@ It writes `docs/handoffs/<timestamp>-<slug>.md`, covering the goal, status, deci
 
 Nobody is there to answer a permission prompt when it runs, so the skill pre-approves those tools for itself through `allowed-tools`. It completes in the default permission mode.
 
+## Clear and resume
+
+`/auto-handoff:clear` runs `/clear`, then asks the fresh session to read the handoff the old one wrote, summarize it and wait for your go-ahead.
+
+It resumes from the last file this session wrote to `docs/handoffs/`, so a newer handoff from a parallel session does not get in the way.
+
+Nothing is cleared, and the command says why, when:
+
+- the session has written no handoff, or
+- the conversation went on after the last one, since that part would be lost. Run `/auto-handoff:handoff` again, or `/auto-handoff:clear force` to drop it.
+
 ## Configuration
 
 | Option | Default | Meaning |
@@ -76,6 +87,7 @@ The pieces:
 - `hooks/register.ts` is the hooks module: an idle timer armed at `turn.complete` and cancelled at `turn.start`.
 - `types/index.d.ts` declares the two values the module keeps in `$.state`.
 - `skills/handoff/SKILL.md` is the bundled handoff skill.
+- `skills/clear/SKILL.md` gives `/auto-handoff:clear` its name; the hooks module answers it.
 - `tests/` runs under `claude plugin test` against a mocked clock.
 
 ## License
